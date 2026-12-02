@@ -1,0 +1,444 @@
+/* =========================================================
+   NoteNest - Startup Landing Page
+   Made with only HTML and CSS
+   ========================================================= */
+
+/* ---------- 1. Colour and font variables ---------- */
+:root {
+  --cream: #fbf6ec;      /* page background */
+  --paper: #ffffff;      /* cards */
+  --ink: #14312b;        /* dark green text */
+  --ink-soft: #55706a;   /* lighter text */
+  --orange: #ff6b2c;     /* main accent colour */
+  --yellow: #ffd84d;     /* highlight colour */
+  --mint: #dff3e4;       /* soft section background */
+  --line: #e4dccb;       /* borders */
+
+  --font-heading: "Bricolage Grotesque", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+/* ---------- 2. Basic reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;      /* smooth scrolling for menu links */
+  scroll-padding-top: 80px;     /* so the navbar does not hide headings */
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background-color: var(--cream);
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.1;
+}
+
+h1 { font-size: 3.6rem; font-weight: 800; }
+h2 { font-size: 2.4rem; font-weight: 700; margin-bottom: 40px; max-width: 600px; }
+h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+/* ---------- 3. Reusable classes ---------- */
+.container {
+  width: 90%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.section { padding: 90px 0; }
+.section-soft { background-color: var(--mint); }
+.section-dark { background-color: var(--ink); color: var(--cream); }
+
+.tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 14px;
+}
+
+.lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 520px; }
+
+.grid { display: grid; gap: 24px; }
+.three { grid-template-columns: repeat(3, 1fr); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 14px 26px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--paper);
+  background-color: var(--orange);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.btn-outline { background-color: var(--paper); color: var(--ink); }
+.btn-small { padding: 9px 18px; font-size: 0.9rem; box-shadow: 3px 3px 0 var(--ink); }
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+/* ---------- 4. Navigation bar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--cream);
+  border-bottom: 2px solid var(--ink);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: var(--paper);
+  background-color: var(--orange);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  transform: rotate(-6deg);
+}
+
+.nav-links { display: flex; align-items: center; gap: 28px; font-weight: 500; }
+.nav-links a:not(.btn):hover { color: var(--orange); }
+
+/* The checkbox and the menu button are hidden on big screens */
+.menu-toggle, .menu-button { display: none; }
+
+/* ---------- 5. Hero section ---------- */
+.hero { padding: 80px 0 100px; }
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.highlight {
+  background: linear-gradient(transparent 60%, var(--yellow) 60%);
+}
+
+.hero-text .lead { margin: 22px 0 30px; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 40px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.hero-stats strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: var(--ink);
+}
+
+/* The note card drawing */
+.hero-art { position: relative; height: 400px; }
+
+.note-card {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 320px;
+  height: 360px;
+  margin-left: -160px;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+}
+
+.card-back {
+  background-color: var(--orange);
+  transform: rotate(8deg);
+}
+
+.card-front {
+  padding: 26px;
+  background-color: var(--paper);
+  transform: rotate(-4deg);
+  box-shadow: 8px 8px 0 var(--ink);
+  animation: float 5s ease-in-out infinite;
+}
+
+.note-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+.note-subject { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-soft); }
+.note-badge { padding: 3px 12px; font-size: 0.8rem; font-weight: 700; background-color: var(--mint); border: 2px solid var(--ink); border-radius: 999px; }
+.card-front h3 { font-size: 1.7rem; margin-bottom: 22px; }
+
+.line { height: 10px; margin-bottom: 14px; background-color: var(--line); border-radius: 999px; }
+.line.short { width: 55%; }
+.line.mid { width: 80%; }
+
+.note-bottom {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.sticker {
+  position: absolute;
+  top: 0;
+  right: 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+  background-color: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  transform: rotate(12deg);
+}
+
+@keyframes float {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50%      { transform: rotate(-4deg) translateY(-12px); }
+}
+
+/* ---------- 6. Features ---------- */
+.feature, .plan, .review {
+  padding: 30px;
+  background-color: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+}
+
+.feature { transition: transform 0.2s, box-shadow 0.2s; }
+.feature:hover { transform: translateY(-6px); box-shadow: 6px 6px 0 var(--ink); }
+.feature p { color: var(--ink-soft); }
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 20px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  background-color: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+}
+
+/* ---------- 7. How it works ---------- */
+.section-dark .tag { color: var(--yellow); }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  counter-reset: step;           /* CSS counter gives us the numbers 1, 2, 3 */
+}
+
+.steps li {
+  counter-increment: step;
+  padding-top: 24px;
+  border-top: 2px solid var(--cream);
+}
+
+.steps li::before {
+  content: "0" counter(step);
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--orange);
+}
+
+.steps p { opacity: 0.8; }
+
+/* ---------- 8. Pricing ---------- */
+.plan { position: relative; display: flex; flex-direction: column; }
+.plan ul { margin: 20px 0 28px; flex-grow: 1; }
+.plan li { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.plan li::before { content: "✓  "; font-weight: 700; color: var(--orange); }
+.plan .btn { text-align: center; }
+
+.price { font-family: var(--font-heading); font-size: 2.8rem; font-weight: 800; line-height: 1.2; }
+.price span { font-family: var(--font-body); font-size: 1rem; font-weight: 400; color: var(--ink-soft); }
+
+.plan-popular { background-color: var(--yellow); box-shadow: 8px 8px 0 var(--ink); }
+.plan-popular li { border-bottom-color: var(--ink); }
+
+.plan-label {
+  position: absolute;
+  top: -16px;
+  right: 22px;
+  padding: 4px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--paper);
+  background-color: var(--ink);
+  border-radius: 999px;
+}
+
+/* ---------- 9. Reviews ---------- */
+.review p { font-size: 1.1rem; margin-bottom: 22px; }
+.review footer { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--ink-soft); }
+
+/* ---------- 10. Contact form ---------- */
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.contact-inner h2 { margin-bottom: 18px; }
+
+.form {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  background-color: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.form label { margin-bottom: 6px; font-size: 0.9rem; font-weight: 700; }
+
+.form input, .form select {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  background-color: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+
+.form input:focus, .form select:focus {
+  outline: 3px solid var(--yellow);
+}
+
+.form .btn { margin-top: 6px; }
+
+/* ---------- 11. Footer ---------- */
+.footer { padding: 30px 0; border-top: 2px solid var(--ink); font-size: 0.9rem; }
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer nav { display: flex; gap: 20px; }
+.footer nav a:hover { color: var(--orange); }
+
+/* ---------- 12. Responsive design (tablets and phones) ---------- */
+@media (max-width: 860px) {
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 1.9rem; }
+  .section { padding: 60px 0; }
+  .hero { padding: 50px 0 60px; }
+
+  /* Everything becomes a single column */
+  .hero-inner, .contact-inner, .three, .steps { grid-template-columns: 1fr; }
+
+  .note-card { width: 270px; height: 340px; margin-left: -135px; }
+  .hero-art { height: 400px; margin-top: 20px; }
+  .sticker { top: -30px; right: 0; width: 70px; height: 70px; font-size: 1.5rem; }
+
+  /* Show the hamburger button */
+  .menu-button {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  .menu-button span {
+    width: 26px;
+    height: 3px;
+    background-color: var(--ink);
+    border-radius: 2px;
+  }
+
+  /* Menu is hidden until the checkbox is ticked */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    background-color: var(--cream);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .menu-toggle:checked ~ .nav-links { display: flex; }
+}

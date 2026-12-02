@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoteNest | Share Notes, Study Smarter</title>
+  <meta name="description" content="NoteNest is a startup that helps college students share and find class notes easily.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Our own stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== 1. NAVIGATION BAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo"><span class="logo-mark">N</span>NoteNest</a>
+
+      <!-- Hidden checkbox + label = mobile menu button without JavaScript -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-button" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact" class="btn btn-small">Join now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="tag">New · Made for college students</p>
+          <h1>Every class note you need, <span class="highlight">in one nest.</span></h1>
+          <p class="lead">
+            NoteNest lets students upload, share and find handwritten or typed notes
+            for any subject, so you never panic before an exam again.
+          </p>
+          <div class="hero-buttons">
+            <a href="#contact" class="btn">Get early access</a>
+            <a href="#how" class="btn btn-outline">See how it works</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>12,000+</strong> notes shared</li>
+            <li><strong>85</strong> colleges</li>
+            <li><strong>4.8 / 5</strong> rating</li>
+          </ul>
+        </div>
+
+        <!-- A small "app preview" drawn only with HTML and CSS -->
+        <div class="hero-art" aria-hidden="true">
+          <div class="note-card card-back"></div>
+          <div class="note-card card-front">
+            <div class="note-top">
+              <span class="note-subject">Data Structures</span>
+              <span class="note-badge">Unit 3</span>
+            </div>
+            <h3>Stacks &amp; Queues</h3>
+            <div class="line"></div>
+            <div class="line short"></div>
+            <div class="line"></div>
+            <div class="line mid"></div>
+            <div class="note-bottom">
+              <span class="avatar">AK</span>
+              <span>Shared by Ananya · 214 saves</span>
+            </div>
+          </div>
+          <div class="sticker">A+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FEATURES ==================== -->
+    <section class="section" id="features">
+      <div class="container">
+        <p class="tag">Features</p>
+        <h2>Built for the night before the exam</h2>
+        <div class="grid three">
+          <article class="feature">
+            <div class="icon">01</div>
+            <h3>Upload in seconds</h3>
+            <p>Click a photo of your notebook or upload a PDF. NoteNest keeps it neat and organised.</p>
+          </article>
+          <article class="feature">
+            <div class="icon">02</div>
+            <h3>Search by subject</h3>
+            <p>Find notes by college, branch, semester and unit, with no more scrolling through group chats.</p>
+          </article>
+          <article class="feature">
+            <div class="icon">03</div>
+            <h3>Earn reward points</h3>
+            <p>Get points every time someone saves your notes and exchange them for study goodies.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. HOW IT WORKS ==================== -->
+    <section class="section section-dark" id="how">
+      <div class="container">
+        <p class="tag">How it works</p>
+        <h2>Three simple steps</h2>
+        <ol class="steps">
+          <li>
+            <h3>Create your account</h3>
+            <p>Sign up with your college email and choose your branch and semester.</p>
+          </li>
+          <li>
+            <h3>Pick your subjects</h3>
+            <p>Follow the subjects you study to see the best notes first.</p>
+          </li>
+          <li>
+            <h3>Read, save and share</h3>
+            <p>Save notes for offline reading and share your own with classmates.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PRICING ==================== -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <p class="tag">Pricing</p>
+        <h2>Friendly on a student budget</h2>
+        <div class="grid three">
+          <article class="plan">
+            <h3>Free</h3>
+            <p class="price">₹0<span>/month</span></p>
+            <ul>
+              <li>Read unlimited notes</li>
+              <li>Upload 10 notes a month</li>
+              <li>Basic search</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Start free</a>
+          </article>
+          <article class="plan plan-popular">
+            <span class="plan-label">Most popular</span>
+            <h3>Student Pro</h3>
+            <p class="price">₹49<span>/month</span></p>
+            <ul>
+              <li>Everything in Free</li>
+              <li>Unlimited uploads</li>
+              <li>Offline downloads</li>
+              <li>No ads</li>
+            </ul>
+            <a href="#contact" class="btn">Choose Pro</a>
+          </article>
+          <article class="plan">
+            <h3>Campus</h3>
+            <p class="price">₹999<span>/month</span></p>
+            <ul>
+              <li>For clubs and departments</li>
+              <li>Up to 200 students</li>
+              <li>Private class folders</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Contact us</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. REVIEWS ==================== -->
+    <section class="section section-soft" id="reviews">
+      <div class="container">
+        <p class="tag">Reviews</p>
+        <h2>Students love the nest</h2>
+        <div class="grid three">
+          <blockquote class="review">
+            <p>"I found complete Maths-2 notes one day before my exam. Life saver!"</p>
+            <footer><span class="avatar">RS</span> Rahul S. · CSE, 1st year</footer>
+          </blockquote>
+          <blockquote class="review">
+            <p>"Much easier than searching through 500 messages in the class group."</p>
+            <footer><span class="avatar">PM</span> Priya M. · ECE, 2nd year</footer>
+          </blockquote>
+          <blockquote class="review">
+            <p>"I upload my notes after every unit and my juniors thank me for it."</p>
+            <footer><span class="avatar">VK</span> Vikram K. · IT, 3rd year</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT / SIGN-UP FORM ==================== -->
+    <section class="section" id="contact">
+      <div class="container contact-inner">
+        <div>
+          <p class="tag">Join the waitlist</p>
+          <h2>Be the first in your college to try NoteNest</h2>
+          <p class="lead">Fill in the form and we will send you an invite when we launch on your campus.</p>
+        </div>
+        <form class="form" action="#" method="get">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+
+          <label for="email">College email</label>
+          <input type="email" id="email" name="email" placeholder="you@college.edu" required>
+
+          <label for="branch">Branch</label>
+          <select id="branch" name="branch">
+            <option>CSE</option>
+            <option>IT</option>
+            <option>ECE</option>
+            <option>Mechanical</option>
+            <option>Other</option>
+          </select>
+
+          <button type="submit" class="btn">Request invite</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="logo"><span class="logo-mark">N</span>NoteNest</a>
+      <p>© 2026 NoteNest. A mini project made with HTML and CSS.</p>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
